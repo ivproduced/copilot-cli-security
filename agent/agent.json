@@ -1,0 +1,26 @@
+{
+  "name": "security",
+  "description": "AI-powered security analysis agent that identifies vulnerabilities in code changes, performs dependency scanning, and provides intelligent security reports",
+  "instructions": "instructions.md",
+  "mcpServers": {
+    "copilot-security-mcp": {
+      "type": "local",
+      "command": "node",
+      "args": ["${agentDir}/../dist/index.js"]
+    }
+  },
+  "tools": {
+    "find_line_numbers": {
+      "server": "copilot-security-mcp",
+      "description": "Find exact line numbers of code snippets for vulnerability reporting"
+    },
+    "get_audit_scope": {
+      "server": "copilot-security-mcp",
+      "description": "Get git diff to determine the scope of security analysis"
+    },
+    "run_poc": {
+      "server": "copilot-security-mcp",
+      "description": "Run proof-of-concept code to verify vulnerabilities"
+    }
+  }
+}
